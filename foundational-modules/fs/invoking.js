@@ -29,3 +29,14 @@ unlink("/tmp/hello", (err) => {
 		throw err;
 	console.log("Unlinked /tmp/hello");
 });
+
+
+/* Synchronous example of operations. */
+const { unlinkSync } = require("node:fs");
+
+try {
+	unlinkSync("/tmp/hello");
+	console.log("Unlinked /tmp/hello");
+} catch (err) {
+	console.error(err);
+}
