@@ -19,3 +19,13 @@ async function unlinkPath(path) {
 }
 
 unlinkPath("/tmp/hello");
+
+
+/* Callbar based example of operations. */
+const { unlink } = require("node:fs");
+
+unlink("/tmp/hello", (err) => {
+	if (err)
+		throw err;
+	console.log("Unlinked /tmp/hello");
+});
